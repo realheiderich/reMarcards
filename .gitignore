@@ -1,0 +1,6 @@
+UEBERGABE.md
+.werkzeuge/
+ausgabe/
+__pycache__/
+.DS_Store
+.claude/
