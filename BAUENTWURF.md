@@ -41,7 +41,7 @@ backend/entry.c    backend/gegner/*.c
 spiele/*.md        werkzeuge/         tests/
 .werkzeuge/        geladene Programme und Entwürfe, nie im Git
 ```
-Regeln für JavaScript wie in `../chessable/BAUENTWURF.md` (ES2016, `.pragma library`, keine Uhr und kein Zufall im Inneren). Ein eigenes Repo fehlt noch (entscheidet der Inhaber). Bis dahin nichts einchecken: `cards` liegt sonst im öffentlichen Repo von „make it markable“. Keine echten Namen in Tests und Beispielen.
+Regeln für JavaScript wie in `../chessable/BAUENTWURF.md` (ES2016, `.pragma library`, keine Uhr und kein Zufall im Inneren). Eigenes Repo seit 28.12.2026. Keine echten Namen in Tests und Beispielen.
 
 **Aus der Schach-App**, Stand `52b851e` vom 28.12.2026. Mit Etappe 1a kamen der Kern von `entry.c`, `Zeile`, `Kopf`, `Knopf`, `Main`, `werkzeuge/ersatz/net`, `bauen.sh`, `geraet.sh`, `aufspielen.sh`, `vorschau.py`, `alle_tests.py`; der Rest folgt in 1b:
 - unverändert: `Warten`, `Zeile`, `tests/lade.js`, `werkzeuge/ersatz/net`
