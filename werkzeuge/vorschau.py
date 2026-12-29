@@ -1,4 +1,4 @@
-"""Zeigt die App am Mac und spielt dabei AppLoad nach. Das echte Hintergrundprogramm läuft mit. Aufruf: .werkzeuge/venv/bin/python werkzeuge/vorschau.py [--daten ordner] [--rcc datei]
+"""Zeigt die App am Mac und spielt dabei AppLoad nach. Das echte Hintergrundprogramm läuft mit. Aufruf: .werkzeuge/venv/bin/python werkzeuge/vorschau.py [--daten ordner] [--rcc datei] [--sprache en]
 Als Modul: from vorschau import Vorschau  (siehe tests/oberflaeche_test.py)
 """
 import argparse
@@ -20,7 +20,7 @@ BREITE, HOEHE = 954, 1696
 
 os.environ.setdefault("QML_DISABLE_DISK_CACHE", "1")
 
-from PySide6.QtCore import QEvent, QObject, QPointF, QResource, QSocketNotifier, Qt, QUrl, Signal, Slot, Property, qInstallMessageHandler
+from PySide6.QtCore import QEvent, QLocale, QObject, QPointF, QResource, QSocketNotifier, Qt, QUrl, Signal, Slot, Property, qInstallMessageHandler
 from PySide6.QtGui import QGuiApplication, QMouseEvent
 from PySide6.QtQml import QJSValue, QQmlEngine, QQmlExpression, qmlRegisterType
 from PySide6.QtQuick import QQuickView
@@ -160,9 +160,10 @@ class Vorschau:
 
     app = None
 
-    def __init__(self, daten=None, rcc=None, sichtbar=False, pfade=(), umfeld=None, gegner=None):
+    def __init__(self, daten=None, rcc=None, sichtbar=False, pfade=(), umfeld=None, gegner=None, sprache="de"):
         """pfade: weitere Ordner mit QML-Modulen; umfeld: Namen, die wie in der Tablet-Oberfläche überall gelten;
-        gegner: Programm anstelle des echten Computergegners."""
+        gegner: Programm anstelle des echten Computergegners; sprache: die des Tablets, zählt nur beim ersten Start."""
+        QLocale.setDefault(QLocale(sprache))
         if Vorschau.app is None:
             if not sichtbar:
                 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
@@ -326,8 +327,9 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--daten", default=str(WURZEL / ".werkzeuge/vorschau-daten"))
     p.add_argument("--rcc")
+    p.add_argument("--sprache", default="de")
     a = p.parse_args()
-    v = Vorschau(daten=a.daten, rcc=a.rcc, sichtbar=True)
+    v = Vorschau(daten=a.daten, rcc=a.rcc, sichtbar=True, sprache=a.sprache)
     schirm = v.app.primaryScreen().availableGeometry()
     faktor = min(1, schirm.height() * 0.92 / HOEHE)
     v.fenster.setResizeMode(QQuickView.SizeViewToRootObject)

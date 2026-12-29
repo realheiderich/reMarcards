@@ -1,5 +1,6 @@
 import QtQuick
 import net.asivery.ApploadUtils
+import "../logik/sprache.js" as Sprache
 
 // Sechsundsechzig für 2 Plätze. Maße: spiele/sechs.md, Abschnitt 7.
 Item {
@@ -107,7 +108,7 @@ Item {
         x: 184
         y: 112
         width: 586
-        text: (seite.zustand.namen[0] || "") + "   " + summen[0] + " : " + summen[1] + "   " + (seite.zustand.namen[1] || "")
+        text: Sprache.t((seite.zustand.namen[0] || "") + "   " + summen[0] + " : " + summen[1] + "   " + (seite.zustand.namen[1] || ""))
         color: "black"
         font.pixelSize: 36
         minimumPixelSize: 28
@@ -144,7 +145,7 @@ Item {
             objectName: "tausch-genommen"
             x: 400
             y: 212
-            source: seite.getauscht === "" ? "" : "../karten/klein/" + seite.getauscht + ".png"
+            source: seite.getauscht === "" ? "" : "../karten/klein/" + Sprache.bild(seite.getauscht) + ".png"
         }
         // Pfeil in beide Richtungen; die Zeichen dafür fehlen womöglich in der Geräteschrift.
         Item {
@@ -175,7 +176,7 @@ Item {
             x: 418
             y: 365
             width: 220
-            text: seite.getauscht === "" ? "" : seite.zustand.namen[seite.sicht.tausch[0] ? seite.vorn : seite.sicht.letzterVon] || ""
+            text: seite.getauscht === "" ? "" : Sprache.t(seite.zustand.namen[seite.sicht.tausch[0] ? seite.vorn : seite.sicht.letzterVon] || "")
             color: "black"
             font.pixelSize: 28
             elide: Text.ElideRight
@@ -196,7 +197,7 @@ Item {
             visible: seite.sicht !== null && seite.sicht.zu < 0
             x: 806
             y: 212
-            source: seite.sicht && seite.sicht.zu < 0 && seite.sicht.trumpfkarte ? "../karten/klein/" + seite.sicht.trumpfkarte + ".png" : ""
+            source: seite.sicht && seite.sicht.zu < 0 && seite.sicht.trumpfkarte ? "../karten/klein/" + Sprache.bild(seite.sicht.trumpfkarte) + ".png" : ""
         }
         // Zugedeckt liegt die Trumpfkarte verdeckt quer auf dem Talon.
         Image {
@@ -212,7 +213,7 @@ Item {
             x: 688
             y: 370
             width: 220
-            text: !seite.sicht ? "" : seite.sicht.zu >= 0 ? "zu · " + seite.zustand.namen[seite.sicht.zu] : seite.sicht.talon
+            text: !seite.sicht ? "" : seite.sicht.zu >= 0 ? Sprache.t("zu · " + seite.zustand.namen[seite.sicht.zu]) : seite.sicht.talon
             color: "black"
             font.pixelSize: 28
             elide: Text.ElideRight
@@ -244,7 +245,7 @@ Item {
                 readonly property int zahl: seite.sicht ? seite.sicht.stiche[angaben.platz] : 0
                 y: angaben.wert > 0 ? 40 : 0
                 width: parent.width
-                text: zahl + (zahl === 1 ? " Stich" : " Stiche")
+                text: Sprache.t(zahl + (zahl === 1 ? " Stich" : " Stiche"))
                 color: "black"
                 font.pixelSize: 28
                 horizontalAlignment: Text.AlignHCenter

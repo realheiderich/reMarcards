@@ -1,4 +1,5 @@
 import QtQuick
+import "../logik/sprache.js" as Sprache
 
 // Reihen kleiner Karten zum Blättern auf den Abrechnungsseiten, ‹ › bei y 1400.
 // blaetter: [{spalten, schritt, reihen: [{karten: ["kA"], strich: Stelle oder -1, text, weite}]}]; weite = Abstand der Karten, sonst 64
@@ -40,7 +41,7 @@ Item {
                     required property int index
                     objectName: "karte"
                     x: reihe.weite * index
-                    source: "../karten/klein/" + modelData + ".png"
+                    source: "../karten/klein/" + Sprache.bild(modelData) + ".png"
                 }
             }
             Rectangle {
@@ -54,7 +55,7 @@ Item {
             Text {
                 visible: text !== ""
                 y: 152
-                text: reihe.modelData.text || ""
+                text: Sprache.t(reihe.modelData.text || "")
                 color: "black"
                 font.pixelSize: 24
             }

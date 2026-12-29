@@ -1,5 +1,6 @@
 import QtQuick
 import "../logik/skat.js" as Skat
+import "../logik/sprache.js" as Sprache
 
 // Abrechnung eines Skatspiels. Maße: spiele/skat.md, Abschnitt 7, "Ende".
 Item {
@@ -73,7 +74,7 @@ Item {
                     Text {
                         objectName: "rechnung-" + zeile.index
                         width: 858 - wert.width - 16
-                        text: zeile.modelData[0]
+                        text: Sprache.t(zeile.modelData[0])
                         color: "black"
                         font.pixelSize: 32
                         minimumPixelSize: 20
@@ -112,7 +113,7 @@ Item {
                         required property int index
                         objectName: "tafel-" + reihe.index + "-" + index
                         width: 214.5
-                        text: modelData
+                        text: Sprache.t(modelData)
                         color: "black"
                         font.pixelSize: 32
                         font.bold: reihe.index === 0

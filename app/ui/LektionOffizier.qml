@@ -1,4 +1,5 @@
 import QtQuick
+import "../logik/sprache.js" as Sprache
 
 // Offiziersskat in Lektionen, klein zwischen y 212 und 1154; du sitzt unten (Platz 0).
 // lage: {trumpf, oben: [[…], […]], unten: [["x" | ""], […]], stich: ["", ""] je Platz, augen?: [a, b]}
@@ -32,7 +33,7 @@ Item {
             Image {
                 x: 55
                 visible: stapel.offen !== ""
-                source: stapel.offen === "" ? "" : "../karten/klein/" + stapel.offen + ".png"
+                source: stapel.offen === "" ? "" : "../karten/klein/" + Sprache.bild(stapel.offen) + ".png"
                 Rectangle {
                     visible: stapel.platz === 0 && stapel.offen === tisch.karte
                     anchors.fill: parent
@@ -67,7 +68,7 @@ Item {
             border.color: "black"
             Image {
                 visible: ablage.liegt !== ""
-                source: ablage.liegt === "" ? "" : "../karten/" + ablage.liegt + ".png"
+                source: ablage.liegt === "" ? "" : "../karten/" + Sprache.bild(ablage.liegt) + ".png"
             }
             MouseArea {
                 anchors.fill: parent
@@ -88,7 +89,7 @@ Item {
         x: 713
         y: 716
         width: 200
-        text: "Trumpf"
+        text: Sprache.t("Trumpf")
         color: "black"
         font.pixelSize: 28
         horizontalAlignment: Text.AlignHCenter
@@ -102,7 +103,7 @@ Item {
             model: tisch.lage.augen ? [["Ben", tisch.lage.augen[1]], ["Du", tisch.lage.augen[0]]] : []
             Text {
                 required property var modelData
-                text: modelData[0] + "  " + modelData[1]
+                text: Sprache.t(modelData[0]) + "  " + modelData[1]
                 color: "black"
                 font.pixelSize: 40
             }

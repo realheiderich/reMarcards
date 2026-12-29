@@ -1,5 +1,6 @@
 import QtQuick
 import "../daten/lektionen_alle.js" as Lektionen
+import "../logik/sprache.js" as Sprache
 
 // Eine Lektion, Schritt für Schritt: zeigen, karte, waehlen, schaetzen, ausspielen. Daten: {reiter, id, schritt?}
 Item {
@@ -135,7 +136,7 @@ Item {
         y: 1172
         width: 858
         height: 184
-        text: !seite.schritt ? "" : seite.fehler > 0 && !seite.geloest && seite.art !== "schaetzen" ? seite.schritt.hinweis : seite.schritt.text
+        text: !seite.schritt ? "" : Sprache.t(seite.fehler > 0 && !seite.geloest && seite.art !== "schaetzen" ? seite.schritt.hinweis : seite.schritt.text)
         color: "black"
         font.pixelSize: 36
         minimumPixelSize: 28
@@ -157,10 +158,10 @@ Item {
         text: {
             const s = seite.schritt;
             if (!s) return "";
-            if (seite.art === "ausspielen") return seite.zustand.offen ? "Erst die offene Runde beenden." : "";
-            if (seite.art === "schaetzen") return seite.geloest ? s.fuss || "Von 100 Spielen gewonnen" : "";
-            if (seite.geloest) return ["Richtig", s.nach && !Array.isArray(s.nach) ? s.nach : "", s.fuss || ""].filter(t => t).join(" · ");
-            return seite.falsch ? "Falsch" : "";
+            if (seite.art === "ausspielen") return seite.zustand.offen ? Sprache.t("Erst die offene Runde beenden.") : "";
+            if (seite.art === "schaetzen") return seite.geloest ? Sprache.t(s.fuss || "Von 100 Spielen gewonnen") : "";
+            if (seite.geloest) return ["Richtig", s.nach && !Array.isArray(s.nach) ? s.nach : "", s.fuss || ""].filter(t => t).map(Sprache.t).join(" · ");
+            return seite.falsch ? Sprache.t("Falsch") : "";
         }
     }
 

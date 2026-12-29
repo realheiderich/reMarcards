@@ -1,4 +1,5 @@
 import QtQuick
+import "../logik/sprache.js" as Sprache
 
 // Knopf mit Text oder Pfeil. In einer Reihe mit Abstand 24 ergeben "anteil" Knöpfe zusammen die volle Breite.
 Rectangle {
@@ -47,7 +48,7 @@ Rectangle {
 
         Text {
             width: parent.width
-            text: knopf.text
+            text: Sprache.t(knopf.text)
             color: knopf.dunkel ? "white" : "black"
             font.pixelSize: 36
             minimumPixelSize: 28
@@ -58,7 +59,7 @@ Rectangle {
         Text {
             visible: knopf.unter !== ""
             width: parent.width
-            text: knopf.unter
+            text: Sprache.t(knopf.unter)
             color: knopf.dunkel ? "white" : "black"
             font.pixelSize: 28
             horizontalAlignment: Text.AlignHCenter

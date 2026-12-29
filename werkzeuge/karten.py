@@ -5,7 +5,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 ZIEL = Path(__file__).resolve().parent.parent / "app"
 FARBEN = "kpho"             # Kreuz, Pik voll; Herz, Karo nur Umriss
-WERTE = "AZKDB987"          # Z = Zehn, auf der Karte steht „10“
+WERTE = "AZKDB987JQ"        # Z = Zehn, auf der Karte steht „10“; J und Q ersetzen im Englischen B und D
 GROSS, KLEIN = (200, 300), (100, 150)
 DECKE = (858, 612)
 
@@ -64,7 +64,7 @@ def karte(farbe, wert, groesse):
         bild = bild.rotate(180)
         ecke()
         bild = bild.rotate(180)
-        if wert in "KDB":
+        if wert in "KDBJQ":
             d = ImageDraw.Draw(bild)
             d.rounded_rectangle([b / 2 - 36, h / 2 - 50, b / 2 + 36, h / 2 + 50], 6, outline=0, width=4)
             l, o, r, u = d.textbbox((0, 0), wert, font=schrift(64))

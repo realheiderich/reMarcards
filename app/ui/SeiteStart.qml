@@ -79,6 +79,15 @@ Item {
             }
         }
 
+        Zeile {
+            objectName: "start-sprache"
+            text: seite.zustand.stand.sprache === "en" ? "Deutsch" : "English"
+            onGetippt: {
+                seite.zustand.wechsleSprache();
+                seite.app.ersetze("SeiteStart");
+            }
+        }
+
         // Nur im Paket von "bauen.sh probe" enthalten
         Zeile {
             objectName: "start-probe"

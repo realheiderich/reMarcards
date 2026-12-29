@@ -1,4 +1,5 @@
 import QtQuick
+import "../logik/sprache.js" as Sprache
 
 // Tisch einer Lektion zwischen y 196 und 1148.
 // lage: {reihen?: [{text, karten}], stich?: [{name, karte}], hand?: [Karte], trumpf?}
@@ -20,7 +21,7 @@ Item {
             x: 48
             y: 196 + 190 * index
             Text {
-                text: reihe.modelData.text || ""
+                text: Sprache.t(reihe.modelData.text || "")
                 color: "black"
                 font.pixelSize: 28
             }
@@ -31,7 +32,7 @@ Item {
                     required property int index
                     x: index * Math.min(110, 758 / Math.max(1, reihe.modelData.karten.length - 1))
                     y: 36
-                    source: "../karten/klein/" + modelData + ".png"
+                    source: "../karten/klein/" + Sprache.bild(modelData) + ".png"
                 }
             }
         }
@@ -55,7 +56,7 @@ Item {
                 border.color: "black"
                 Image {
                     visible: platz.modelData.karte !== ""
-                    source: platz.modelData.karte === "" ? "" : "../karten/" + platz.modelData.karte + ".png"
+                    source: platz.modelData.karte === "" ? "" : "../karten/" + Sprache.bild(platz.modelData.karte) + ".png"
                 }
                 MouseArea {
                     anchors.fill: parent
@@ -66,7 +67,7 @@ Item {
             Text {
                 y: 306
                 width: 200
-                text: platz.modelData.name || ""
+                text: Sprache.t(platz.modelData.name || "")
                 color: "black"
                 font.pixelSize: 32
                 horizontalAlignment: Text.AlignHCenter
@@ -85,7 +86,7 @@ Item {
         x: 794
         y: tisch.mitte + 214
         width: 112
-        text: "Trumpf"
+        text: Sprache.t("Trumpf")
         color: "black"
         font.pixelSize: 28
         horizontalAlignment: Text.AlignHCenter

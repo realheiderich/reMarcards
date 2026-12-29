@@ -1,5 +1,6 @@
 import QtQuick
 import net.asivery.ApploadUtils
+import "../logik/sprache.js" as Sprache
 
 // Halten statt Tippen: Beim Weiterreichen liegt leicht ein Finger auf dem Glas. Ein zweiter Finger bricht ab.
 Rectangle {
@@ -38,7 +39,7 @@ Rectangle {
     Text {
         anchors.centerIn: parent
         width: parent.width - 32
-        text: streifen.text
+        text: Sprache.t(streifen.text)
         color: uhr.running ? "white" : "black"
         font.pixelSize: 36
         minimumPixelSize: 28

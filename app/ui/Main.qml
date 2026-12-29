@@ -1,4 +1,5 @@
 import QtQuick
+import "../logik/sprache.js" as Sprache
 
 // Wurzel der App: Zustand und Seitenstapel.
 // Eine Seite ist eine Datei "Seite….qml" mit "property var app" und "property var daten"; es lebt immer nur die oberste.
@@ -74,7 +75,7 @@ Rectangle {
         color: "black"
         Text {
             anchors.centerIn: parent
-            text: verbindung.meldung
+            text: Sprache.t(verbindung.meldung)
             color: "white"
             font.pixelSize: 28
         }

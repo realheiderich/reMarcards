@@ -1,5 +1,6 @@
 import QtQuick
 import net.asivery.ApploadUtils
+import "../logik/sprache.js" as Sprache
 
 // Mau-Mau für 1 bis 4 Menschen. Maße: spiele/maumau.md, Abschnitt 7.
 Item {
@@ -78,7 +79,7 @@ Item {
             Text {
                 y: 80
                 width: parent.width
-                text: seite.zustand.namen[spieler.index] || ""
+                text: Sprache.t(seite.zustand.namen[spieler.index] || "")
                 color: "black"
                 font.pixelSize: 28
                 elide: Text.ElideRight
@@ -132,14 +133,14 @@ Item {
                 visible: platz >= 0
                 x: -20
                 width: 140
-                text: seite.zustand.namen[platz] || ""
+                text: Sprache.t(seite.zustand.namen[platz] || "")
                 color: "black"
                 font.pixelSize: 24
                 elide: Text.ElideRight
                 horizontalAlignment: Text.AlignHCenter
             }
 
-            Image { source: "../karten/klein/" + (eintrag.modelData.karte || "x") + ".png" }
+            Image { source: "../karten/klein/" + Sprache.bild(eintrag.modelData.karte || "x") + ".png" }
             Rectangle {
                 readonly property bool nurGezogen: eintrag.modelData.karte === ""
                 visible: nurGezogen || eintrag.modelData.kam > 0
@@ -256,7 +257,7 @@ Item {
         Image {
             x: 13
             y: 13
-            source: seite.sicht ? "../karten/" + seite.sicht.gelegt[seite.sicht.gelegt.length - 1] + ".png" : ""
+            source: seite.sicht ? "../karten/" + Sprache.bild(seite.sicht.gelegt[seite.sicht.gelegt.length - 1]) + ".png" : ""
         }
         MouseArea { anchors.fill: parent; onClicked: seite.lege() }
     }

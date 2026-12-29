@@ -201,6 +201,7 @@ Oben links und gedreht unten rechts Wert (68 px) und Farbzeichen (46 px), in der
 
 ### Übrige Seiten
 - **Start**: *Weiterspielen* (rechts „Skat · Anna“), darunter *Runde beenden* mit Rückfrage (ein fertiges Spiel zählt noch, ein laufendes nicht); *Lernen*; je Spiel eine Zeile. Es gibt höchstens eine offene Runde; solange sie offen ist, fehlen die Zeilen der Spiele.
+- **Sprache**: letzte Zeile der Startseite, Deutsch oder Englisch, gemerkt in `stand`. Beim ersten Start wie das Tablet, sonst Englisch; ältere Stände bleiben deutsch. Der Code spricht nur Deutsch: `sprache.js` tauscht Texte beim Anzeigen nach `daten/englisch.js`, Bube und Dame bekommen Bilder mit J und Q. Neue Texte dort eintragen, `tests/sprache*` merkt Fehlendes.
 - **Neu**: je Platz eine Zeile. Tippen wählt Mensch oder Computer (Leicht, Mittel, Stark; bei Mau-Mau ohne Stufe, Platz 3 und 4 auch *frei*). Mindestens ein Platz ist ein Mensch, im Offiziersskat immer Platz 0 (er sitzt unten). Dazu die Schalter des Spiels. Letzte Wahl vorbelegt. Namen zuerst „Spieler 1“ …, eigene Namen (höchstens 10 Buchstaben, eigenes Buchstabenfeld) in der letzten Etappe.
 - **Ende**: Sieger, Rechnung (höchstens 10 Zeilen, gleiche Posten zusammengefasst: „Doppelkopf × 3“), Punktestand, *Weiter*, *Beenden*. Bei Stichspielen alle Stiche klein zum Blättern.
 

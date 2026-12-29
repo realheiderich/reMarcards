@@ -146,5 +146,23 @@
         <file>karten/zeichen/p64.png</file>
         <file>karten/zeichen/p96-weiss.png</file>
         <file>karten/zeichen/p96.png</file>
+        <file>karten/kJ.png</file>
+        <file>karten/kQ.png</file>
+        <file>karten/pJ.png</file>
+        <file>karten/pQ.png</file>
+        <file>karten/hJ.png</file>
+        <file>karten/hQ.png</file>
+        <file>karten/oJ.png</file>
+        <file>karten/oQ.png</file>
+        <file>karten/klein/kJ.png</file>
+        <file>karten/klein/kQ.png</file>
+        <file>karten/klein/pJ.png</file>
+        <file>karten/klein/pQ.png</file>
+        <file>karten/klein/hJ.png</file>
+        <file>karten/klein/hQ.png</file>
+        <file>karten/klein/oJ.png</file>
+        <file>karten/klein/oQ.png</file>
+        <file>logik/sprache.js</file>
+        <file>daten/englisch.js</file>
     </qresource>
 </RCC>

@@ -1,4 +1,5 @@
 import QtQuick
+import "../logik/sprache.js" as Sprache
 
 // Laufender Stich groß in Spielfolge, voriger klein oben links; liegt über der ganzen Seite.
 // Ein voller Stich bleibt 1 s groß, am Ende des Spiels liegen; wählt jemand vorher eine Karte, wird er gleich klein.
@@ -40,7 +41,7 @@ Item {
             objectName: "klein-" + index
             x: 48 + 64 * index
             y: 212
-            source: "../karten/klein/" + modelData + ".png"
+            source: "../karten/klein/" + Sprache.bild(modelData) + ".png"
         }
     }
     Rectangle {
@@ -60,7 +61,7 @@ Item {
         Text {
             objectName: "klein-sieger"
             visible: stich.klein.length > 0
-            text: stich.zustand.namen[stich.gewinner] || ""
+            text: Sprache.t(stich.zustand.namen[stich.gewinner] || "")
             color: "black"
             font.pixelSize: 32
         }
@@ -87,7 +88,7 @@ Item {
                 border.color: "black"
                 Image {
                     visible: stelle.liegt !== ""
-                    source: stelle.liegt === "" ? "" : "../karten/" + stelle.liegt + ".png"
+                    source: stelle.liegt === "" ? "" : "../karten/" + Sprache.bild(stelle.liegt) + ".png"
                 }
                 // Am Bildschirmrand liegt beim Halten leicht ein Finger: außen 60 px ohne Tippfläche.
                 MouseArea {
@@ -102,7 +103,7 @@ Item {
                 x: -8
                 y: 700
                 width: 216
-                text: stich.zustand.namen[stelle.platz] || ""
+                text: Sprache.t(stich.zustand.namen[stelle.platz] || "")
                 color: "black"
                 font.pixelSize: 32
                 elide: Text.ElideRight

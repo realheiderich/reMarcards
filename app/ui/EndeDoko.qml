@@ -1,4 +1,5 @@
 import QtQuick
+import "../logik/sprache.js" as Sprache
 
 // Abrechnung eines Spiels Doppelkopf: Parteien, Rechnung, Punktestand, alle Stiche.
 Item {
@@ -74,7 +75,7 @@ Item {
             Text {
                 objectName: "namen-" + modelData
                 width: parent.width
-                text: seite.namen(modelData)
+                text: Sprache.t(seite.namen(modelData))
                 color: "black"
                 font.pixelSize: 28
                 lineHeight: 0.9
@@ -115,7 +116,7 @@ Item {
                 elide: Text.ElideRight
                 horizontalAlignment: Text.AlignHCenter
             }
-            Mittig { text: seite.stand.namen[spalte.index]; font.pixelSize: 28 }
+            Mittig { text: Sprache.t(seite.stand.namen[spalte.index]); font.pixelSize: 28 }
             Mittig {
                 objectName: "punkte-" + spalte.index
                 text: seite.vorzeichen(seite.ergebnis.punkte[spalte.index])

@@ -1,5 +1,6 @@
 import QtQuick
 import net.asivery.ApploadUtils
+import "../logik/sprache.js" as Sprache
 
 // Offiziersskat: Das Tablet liegt in der Mitte, Platz 0 sitzt unten, Platz 1 gegenüber. Maße: spiele/offizier.md, Abschnitt 7.
 Item {
@@ -74,7 +75,7 @@ Item {
             }
             Image {
                 visible: stapel.karte !== ""
-                source: stapel.karte === "" ? "" : "../karten/" + stapel.karte + ".png"
+                source: stapel.karte === "" ? "" : "../karten/" + Sprache.bild(stapel.karte) + ".png"
                 Rectangle {
                     visible: stapel.platz === seite.dran && stapel.stelle === seite.auswahl
                     anchors.fill: parent
@@ -109,7 +110,7 @@ Item {
             objectName: "klein-" + index
             x: 24 + 64 * index
             y: 773
-            source: "../karten/klein/" + modelData + ".png"
+            source: "../karten/klein/" + Sprache.bild(modelData) + ".png"
         }
     }
 
@@ -131,7 +132,7 @@ Item {
             border.color: "black"
             Image {
                 visible: ablage.karte !== ""
-                source: ablage.karte === "" ? "" : "../karten/" + ablage.karte + ".png"
+                source: ablage.karte === "" ? "" : "../karten/" + Sprache.bild(ablage.karte) + ".png"
             }
             // Niedriger als der Platz: Die Kartenreihe beginnt gleich darunter.
             MouseArea {

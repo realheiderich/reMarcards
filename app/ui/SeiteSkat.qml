@@ -1,6 +1,7 @@
 import QtQuick
 import net.asivery.ApploadUtils
 import "../logik/skat.js" as Skat
+import "../logik/sprache.js" as Sprache
 
 // Skat für 1 bis 3 Menschen. Maße: spiele/skat.md, Abschnitt 7.
 Item {
@@ -142,7 +143,7 @@ Item {
                 y: 392
                 Text {
                     width: 270
-                    text: seite.namen[spalte.modelData] || ""
+                    text: Sprache.t(seite.namen[spalte.modelData] || "")
                     color: "black"
                     font.pixelSize: 36
                     elide: Text.ElideRight
@@ -153,7 +154,7 @@ Item {
                     y: 52
                     width: 270
                     readonly property int wert: seite.sicht.gebote[spalte.modelData]
-                    text: [].concat(wert ? wert : [], seite.sicht.weg[spalte.modelData] ? "passt" : []).join(", ")
+                    text: Sprache.t([].concat(wert ? wert : [], seite.sicht.weg[spalte.modelData] ? "passt" : []).join(", "))
                     color: "black"
                     font.pixelSize: 48
                     horizontalAlignment: Text.AlignHCenter
@@ -262,7 +263,7 @@ Item {
         unter: Text {
             readonly property int zahl: seite.sicht && parent ? seite.sicht.stiche[parent.platz] : 0
             visible: seite.phase === "spiel" || seite.phase === "ende"
-            text: zahl + (zahl === 1 ? " Stich" : " Stiche")
+            text: Sprache.t(zahl + (zahl === 1 ? " Stich" : " Stiche"))
             color: "black"
             font.pixelSize: 28
         }
@@ -277,7 +278,7 @@ Item {
             objectName: "offen-" + index
             x: 300 + index * Math.min(84, Math.floor(506 / Math.max(1, seite.sicht.offen.length - 1)))
             y: 212
-            source: "../karten/klein/" + modelData + ".png"
+            source: "../karten/klein/" + Sprache.bild(modelData) + ".png"
         }
     }
 
@@ -412,7 +413,7 @@ Item {
                         objectName: "ansage-karte-" + index
                         x: 84 * index
                         y: 12
-                        source: "../karten/klein/" + modelData + ".png"
+                        source: "../karten/klein/" + Sprache.bild(modelData) + ".png"
                     }
                 }
 
@@ -462,7 +463,7 @@ Item {
                     objectName: "hinweis"
                     y: 424
                     width: 858
-                    text: seite.ansagt && seite.farbe !== "" ? Skat.braucht(seite.sicht, seite.farbe) : ""
+                    text: Sprache.t(seite.ansagt && seite.farbe !== "" ? Skat.braucht(seite.sicht, seite.farbe) : "")
                     color: "black"
                     font.pixelSize: 28
                 }

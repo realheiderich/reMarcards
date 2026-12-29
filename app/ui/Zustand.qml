@@ -5,6 +5,7 @@ import "../logik/tisch.js" as Tisch
 import "../logik/runde.js" as Runde
 import "../logik/gegner.js" as Gegner
 import "../logik/maumau_spieler.js" as MaumauSpieler
+import "../logik/sprache.js" as Sprache
 
 // Hält die offene Runde, speichert nach jeder Handlung, lässt die Computer spielen und spricht mit dem Hintergrundprogramm.
 // Seiten sehen nur "runde", "sicht", "wartetAuf" und "ergebnis"; den ganzen Zustand kennt allein der Tisch.
@@ -23,7 +24,7 @@ Item {
     property var sicht: null            // was am Tisch zu sehen ist
     property var ergebnis: null         // sobald das Spiel zu Ende ist
     property int wartetAuf: -1          // Platz, der das Tablet bekommen muss
-    property var stand: ({ fassung: 1, wahl: {}, lektionen: [] })      // letzte Wahl je Spiel, erledigte Lektionen
+    property var stand: ({ fassung: 1, wahl: {}, lektionen: [], sprache: vorgabe })     // letzte Wahl je Spiel, erledigte Lektionen, "de" oder "en"
     readonly property bool offen: runde !== null && runde.spiel !== null
     readonly property var arten: Object.keys(Spiele.SPIELE)
     readonly property var namen: runde ? namenFuer(runde.plaetze.map(p => p.stufe === undefined ? "mensch" : p.stufe)) : []
@@ -81,6 +82,17 @@ Item {
             zahl[w] = (zahl[w] || 0) + 1;
             return w === "frei" ? "Frei" : w === "mensch" ? "Spieler " + zahl[w] : alle[w] > 1 ? "Computer " + zahl[w] : "Computer";
         });
+    }
+
+    // ---------- Sprache ----------
+    // Beim ersten Start wie das Tablet, sonst Englisch. Offene Seiten ändern sich erst beim Neuladen.
+
+    readonly property string vorgabe: Qt.locale().name.indexOf("de") === 0 ? "de" : "en"
+    Component.onCompleted: Sprache.setze(vorgabe)
+
+    function wechsleSprache() {
+        setzeStand({ sprache: stand.sprache === "en" ? "de" : "en" });
+        Sprache.setze(stand.sprache);
     }
 
     // ---------- Lernen ----------
@@ -326,8 +338,10 @@ Item {
             if (gelesen && gelesen.fassung === 1) stand = {
                 fassung: 1,
                 wahl: gelesen.wahl !== null && typeof gelesen.wahl === "object" ? gelesen.wahl : {},
-                lektionen: Array.isArray(gelesen.lektionen) ? gelesen.lektionen : []
+                lektionen: Array.isArray(gelesen.lektionen) ? gelesen.lektionen : [],
+                sprache: gelesen.sprache === "en" ? "en" : "de"      // Stände von früher sind deutsch
             };
+            Sprache.setze(stand.sprache);
         });
         lade("runde", text => {
             const gelesen = Runde.gueltig(lies(text));

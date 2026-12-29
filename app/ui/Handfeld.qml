@@ -1,4 +1,5 @@
 import QtQuick
+import "../logik/sprache.js" as Sprache
 
 // Handkarten in einer oder zwei Reihen, ab 17 Karten klein in vier. Gehört in ein Deckfeld.
 // Antippen wählt, noch einmal hebt auf; gemeldet wird die neue Auswahl, behalten muss sie die Seite.
@@ -38,7 +39,7 @@ Item {
             objectName: "hand-" + index
             x: index % hand.oben * hand.schritt
             y: Math.floor(index / hand.oben) * hand.abstand
-            source: "../karten/" + (hand.klein ? "klein/" : "") + modelData + ".png"
+            source: "../karten/" + (hand.klein ? "klein/" : "") + Sprache.bild(modelData) + ".png"
 
             Rectangle {
                 visible: hand.auswahl.indexOf(karte.index) >= 0

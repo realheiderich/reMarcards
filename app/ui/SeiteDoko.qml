@@ -1,6 +1,7 @@
 import QtQuick
 import net.asivery.ApploadUtils
 import "../logik/doko.js" as Doko
+import "../logik/sprache.js" as Sprache
 
 // Doppelkopf für 1 bis 4 Menschen. Maße: spiele/doko.md, Abschnitt 7.
 Item {
@@ -125,6 +126,8 @@ Item {
                 width: 216
                 color: "black"
                 font.pixelSize: 28
+                minimumPixelSize: 20
+                fontSizeMode: Text.HorizontalFit
                 elide: Text.ElideRight
                 horizontalAlignment: Text.AlignHCenter
             }
@@ -150,16 +153,15 @@ Item {
             Zeile {
                 objectName: "absage-" + angaben.platz
                 y: 36
-                text: angaben.sicht ? seite.absage(angaben.platz) : ""
+                text: Sprache.t(angaben.sicht ? seite.absage(angaben.platz) : "")
             }
             Zeile {
                 objectName: "unten-" + angaben.platz
                 y: 72
                 font.pixelSize: angaben.unterlegen && angaben.stiche >= 10 ? 26 : 28
-                text: !angaben.sicht ? ""
-                    : seite.phase === "vorbehalt" ? (angaben.sicht.ruf[angaben.platz] === "vorbehalt" ? "Vorbehalt" : angaben.sicht.ruf[angaben.platz])
+                text: !angaben.sicht ? "" : Sprache.t(seite.phase === "vorbehalt" ? (angaben.sicht.ruf[angaben.platz] === "vorbehalt" ? "Vorbehalt" : angaben.sicht.ruf[angaben.platz])
                     : angaben.unterlegen ? "Vorbehalt · " + angaben.stiche + " St."
-                    : angaben.stiche === 1 ? "1 Stich" : angaben.stiche + " Stiche"
+                    : angaben.stiche === 1 ? "1 Stich" : angaben.stiche + " Stiche")
             }
         }
     }
@@ -223,7 +225,7 @@ Item {
                     objectName: "art-karte-" + index
                     x: 68 * index
                     y: 136
-                    source: "../karten/klein/" + modelData + ".png"
+                    source: "../karten/klein/" + Sprache.bild(modelData) + ".png"
                 }
             }
             Repeater {

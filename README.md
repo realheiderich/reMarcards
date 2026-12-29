@@ -1,64 +1,68 @@
-# reMarcards – Kartenspiele für das reMarkable Paper Pro Move
+# reMarcards – card games for the reMarkable Paper Pro Move
 
-Offiziersskat, Mau-Mau, Sechsundsechzig, Skat und Doppelkopf an einem Tablet: zusammen durch Weiterreichen oder gegen den Computer. Dazu 20 kurze Lektionen. Läuft ohne Internet.
+[Deutsch](README.de.md)
 
-Kostenlos und ohne Gewähr. Kein Produkt von reMarkable und nicht mit reMarkable verbunden.
+Officers’ Skat, Mau-Mau, Sixty-Six, Skat and Doppelkopf on one tablet: pass it around or play against the computer. Includes 20 short lessons. Works offline, in English and German.
 
-**Stand: läuft auf dem Paper Pro Move mit Software 3.29.1.**
+Free and without warranty. Not a reMarkable product and not affiliated with reMarkable.
 
-| Spiel | Plätze | Computer |
+**Status: runs on the Paper Pro Move with software 3.29.1.**
+
+| Game | Seats | Computer |
 | --- | --- | --- |
-| Offiziersskat | 2 | Leicht, Mittel, Stark |
-| Mau-Mau | 2 bis 4 | eine Stufe |
-| Sechsundsechzig | 2 | Leicht, Mittel, Stark |
-| Skat | 3 | Leicht, Mittel, Stark |
-| Doppelkopf | 4 | Leicht, Mittel, Stark |
+| Officers’ Skat | 2 | Easy, Medium, Strong |
+| Mau-Mau | 2 to 4 | one level |
+| Sixty-Six | 2 | Easy, Medium, Strong |
+| Skat | 3 | Easy, Medium, Strong |
+| Doppelkopf | 4 | Easy, Medium, Strong |
 
-## Einmalig einrichten
-**Der Entwicklermodus löscht das Tablet und schwächt seinen Schutz.** Vorher alles mit der Cloud abgleichen.
+The app starts in German on a German tablet, otherwise in English. Switch at the bottom of the start page.
 
-1. Software-Version prüfen: Settings → General → Software. Nötig ist 3.28 oder 3.29. Automatische Updates ausschalten, nach Schritt 2 noch einmal.
-2. Entwicklermodus: auf die Version tippen → Advanced → Developer Mode.
-3. Kabel an den Mac. Das Kennwort steht unter Settings → General → Help → About → Copyrights and licenses → GPLv3 Compliance.
-4. `ssh root@10.11.99.1`, dort [Vellum](https://github.com/vellum-dev/vellum-cli) nach dessen Anleitung installieren (Tablet braucht WLAN), dann:
+## One-time setup
+**Developer mode erases the tablet and weakens its protection.** Sync everything with the cloud first.
+
+1. Check the software version: Settings → General → Software. You need 3.28 or 3.29. Turn off automatic updates, and again after step 2.
+2. Developer mode: tap the version → Advanced → Developer Mode.
+3. Connect the tablet to your Mac by cable. The password is under Settings → General → Help → About → Copyrights and licenses → GPLv3 Compliance.
+4. `ssh root@10.11.99.1`, install [Vellum](https://github.com/vellum-dev/vellum-cli) there following its instructions (the tablet needs Wi-Fi), then:
    ```
    vellum add appload tripletap
    echo | /home/root/xovi/rebuild_hashtable
    /home/root/xovi/start
    ```
 
-## Werkzeuge am Mac
-Nötig sind Python 3, Node und die Xcode-Befehlszeilenwerkzeuge.
+## Tools on the Mac
+You need Python 3, Node and the Xcode command line tools.
 ```
 python3 -m venv .werkzeuge/venv
 .werkzeuge/venv/bin/pip install PySide6_Essentials ziglang
 ```
 
-## App aufspielen
-App auf dem Tablet schließen, dann:
+## Install the app
+Close the app on the tablet, then:
 ```
 werkzeuge/bauen.sh
 werkzeuge/aufspielen.sh
 ```
-Danach in AppLoad „Reload“ und „reMarcards“ antippen.
+The first script builds the package, the second copies it to the tablet. Both print German messages. Then tap “Reload” and “reMarcards” in AppLoad.
 
-## Danach
-| Anlass | Schritt |
+## Afterwards
+| When | What to do |
 | --- | --- |
-| Tablet neu gestartet | Einschaltknopf dreimal kurz drücken (oder `ssh root@10.11.99.1 /home/root/xovi/start`) |
-| vor einem Update | am Tablet `vellum check-os <Version>`: nur aktualisieren, wenn AppLoad sie unterstützt |
-| nach einem Update | `.werkzeuge/tablet-schluessel` löschen, dann am Tablet `rebuild_hashtable` und `start` wie oben |
-| zurück zum Original | neu starten |
+| The tablet was restarted | Press the power button briefly three times (or `ssh root@10.11.99.1 /home/root/xovi/start`) |
+| Before an update | Run `vellum check-os <version>` on the tablet: only update if AppLoad supports it |
+| After an update | Delete `.werkzeuge/tablet-schluessel`, then run `rebuild_hashtable` and `start` on the tablet as above |
+| Back to the original | Restart |
 
-Spielstand sichern: `werkzeuge/sichern.sh` legt ihn nach `~/Documents/Karten-Sicherung`, `werkzeuge/zurueckspielen.sh <Ordner>` holt ihn zurück. Die Sicherung enthält auch die verdeckten Karten der laufenden Runde.
+Back up your games: `werkzeuge/sichern.sh` saves them to `~/Documents/Karten-Sicherung`, `werkzeuge/zurueckspielen.sh <folder>` restores them. The backup also contains the hidden cards of the current round.
 
-## Entwickeln
+## Development
 ```
-.werkzeuge/venv/bin/python werkzeuge/vorschau.py      # App am Mac
-python3 werkzeuge/alle_tests.py                       # rund 7 Minuten
+.werkzeuge/venv/bin/python werkzeuge/vorschau.py --sprache en   # app on the Mac
+python3 werkzeuge/alle_tests.py                                 # about 7 minutes
 node werkzeuge/pruefe_lektionen.js
 ```
-Aufbau: [BAUENTWURF.md](BAUENTWURF.md), Spielregeln und Quellen: [spiele/](spiele/). `werkzeuge/karten.py` zeichnet die Kartenbilder neu (braucht Pillow).
+Code, comments and the design notes ([BAUENTWURF.md](BAUENTWURF.md), rules and sources in [spiele/](spiele/)) are in German. All English text is in [app/daten/englisch.js](app/daten/englisch.js). `werkzeuge/karten.py` redraws the card images (needs Pillow).
 
-## Lizenz
+## License
 [GPL v3](LICENSE).

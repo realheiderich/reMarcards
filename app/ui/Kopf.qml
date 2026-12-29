@@ -1,4 +1,5 @@
 import QtQuick
+import "../logik/sprache.js" as Sprache
 
 // Kopfzeile: Zurück-Pfeil und Titel, wahlweise mit zweiter Zeile.
 Item {
@@ -22,7 +23,7 @@ Item {
         Text {
             objectName: "titel"
             width: parent.width
-            text: kopf.titel
+            text: Sprache.t(kopf.titel)
             color: "black"
             font.pixelSize: 48
             minimumPixelSize: 36
@@ -34,7 +35,7 @@ Item {
             objectName: "untertitel"
             visible: kopf.unter !== ""
             width: parent.width
-            text: kopf.unter
+            text: Sprache.t(kopf.unter)
             color: "black"
             font.pixelSize: 28
             elide: Text.ElideRight

@@ -1,4 +1,5 @@
 import QtQuick
+import "../logik/sprache.js" as Sprache
 
 // Antippbare Zeile, voreingestellt über die ganze Breite: links der Name, rechts eine Nebenangabe oder ein Haken.
 Rectangle {
@@ -21,7 +22,7 @@ Rectangle {
         x: zeile.randLinks
         width: Math.min(implicitWidth, zeile.breite - (zeile.haken ? 64 : 0))
         height: parent.height
-        text: zeile.text
+        text: Sprache.t(zeile.text)
         color: zeile.schrift
         font.pixelSize: 36
         minimumPixelSize: 28
@@ -35,7 +36,7 @@ Rectangle {
         anchors.rightMargin: zeile.randRechts
         width: Math.min(implicitWidth, zeile.breite - name.width - 32)
         height: parent.height
-        text: zeile.rechts
+        text: Sprache.t(zeile.rechts)
         color: zeile.schrift
         font.pixelSize: 28
         elide: Text.ElideRight
